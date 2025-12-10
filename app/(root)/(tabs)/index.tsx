@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { Text, View } from "react-native";
  
 export default function App() {
@@ -6,6 +7,11 @@ export default function App() {
       <Text className="text-3xl font-bold text-red-500 font-rubik">
         Welcome to Nativewind!
       </Text>
+      <Link href="/sign-in">Connexion</Link>
+      <Link href="/explore">Explore</Link>
+      <Link href="/profile">Profile</Link>
+      <Link href="/properties/1">Property</Link>
+
     </View>
   );
 }
