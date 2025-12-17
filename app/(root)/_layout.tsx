@@ -4,9 +4,7 @@ import { ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AppLayout (){
-     
-
-    const { loading, isLogged } = useGlobalContext()
+    const { loading, isLogged } = useGlobalContext();
 
     if(loading){
         return (
@@ -15,7 +13,10 @@ export default function AppLayout (){
             </SafeAreaView>
         )
     }
-    if(!isLogged) return <Redirect href="/sign-in" />
+    
+    if(!isLogged) {
+        return <Redirect href="/sign-in" />
+    }
 
     return <Slot />
 }

@@ -1,5 +1,5 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
-import { useEffect, useState, useCallback } from "react";
 
 interface UseAppwriteOptions<T, P extends Record<string, string | number>> {
   fn: (params: P) => Promise<T>;
@@ -11,7 +11,7 @@ interface UseAppwriteReturn<T, P> {
   data: T | null;
   loading: boolean;
   error: string | null;
-  refetch: (newParams: P) => Promise<void>;
+  refetch: (newParams?: P) => Promise<void>;
 }
 
 export const useAppwrite = <T, P extends Record<string, string | number>>({
@@ -22,6 +22,11 @@ export const useAppwrite = <T, P extends Record<string, string | number>>({
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(!skip);
   const [error, setError] = useState<string | null>(null);
+  const hasFetchedRef = useRef(false);
+  const paramsRef = useRef(params);
+
+  // Update params ref when params change
+  paramsRef.current = params;
 
   const fetchData = useCallback(
     async (fetchParams: P) => {
@@ -44,12 +49,16 @@ export const useAppwrite = <T, P extends Record<string, string | number>>({
   );
 
   useEffect(() => {
-    if (!skip) {
-      fetchData(params);
+    if (!skip && !hasFetchedRef.current) {
+      hasFetchedRef.current = true;
+      fetchData(paramsRef.current);
     }
-  }, []);
+  }, [skip, fetchData]);
 
-  const refetch = async (newParams: P) => await fetchData(newParams);
+  const refetch = async (newParams?: P) => {
+    hasFetchedRef.current = false;
+    await fetchData(newParams || paramsRef.current);
+  };
 
   return { data, loading, error, refetch };
 };

@@ -1,17 +1,21 @@
 import { View, Text, ScrollView, Image, TouchableOpacity, Alert } from "react-native";
-import React from "react";
+import React, { useEffect } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import images from "@/constants/images";
 import icons from "@/constants/icons";
 import { login } from "@/lib/appwrite";
 import { useGlobalContext } from "@/lib/global-provider";
-import { Redirect } from "expo-router";
+import { useRouter } from "expo-router";
 
 const SignIn = () => {
+  const {refetch, loading, isLogged } = useGlobalContext();
+  const router = useRouter();
 
-  const {refetch, loading, isLogged } = useGlobalContext()
-
-  if(!loading && !isLogged) return <Redirect href="/" />
+  useEffect(() => {
+    if (!loading && isLogged) {
+      router.replace("/(root)/(tabs)");
+    }
+  }, [loading, isLogged, router]);
   const handleLogin = async () => {
     const result = await login()
 

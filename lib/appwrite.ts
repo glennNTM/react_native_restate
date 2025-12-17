@@ -60,7 +60,7 @@ export async function logout() {
   }
 } 
 
-export async function getCurrentUser() {
+export async function getCurrentUser(_params?: Record<string, string | number>) {
   try {
     const result = await account.get();
     if (result.$id) {
